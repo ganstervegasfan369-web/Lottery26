@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Extreme Professional Lottery Slot</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Oswald:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#020617;
+  font-family:Montserrat;
+  color:#fff;
+}
+
+/* APP */
+.app{
+  max-width:1200px;
+  margin:10px auto;
+  border:10px solid #facc15;
+  background:#000;
+}
+
+/* TOP */
+.top{
+  font-size:52px;
+  text-align:center;
+  padding:14px;
+  animation:topColors 20s linear infinite;
+  text-shadow:3px 3px 0 #000;
+}
+@keyframes topColors{
+  0%{background:#0f766e}
+  25%{background:#f59e0b}
+  50%{background:#9333ea}
+  75%{background:#dc2626}
+  100%{background:#0f766e}
+}
+
+/* SUB */
+.sub{
+  font-size:34px;
+  text-align:center;
+  padding:12px;
+  animation:subColors 10s ease-in-out infinite;
+}
+@keyframes subColors{
+  0%{background:#020617}
+  20%{background:#5A0F14}
+  40%{background:#003F5C}
+  60%{background:#8B0000}
+  80%{background:#4B0082}
+  100%{background:#020617}
+}
+
+/* STAGE */
+.stage{
+  position:relative;
+  padding:30px 90px;
+  background:linear-gradient(#d1d5db,#f8fafc);
+}
+
+/* RIBBONS */
+.ribbon{
+  position:absolute;
+  top:0;bottom:0;
+  width:75px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  writing-mode:vertical-rl;
+  font-size:30px;
+  font-weight:900;
+}
+.left{left:0;animation:leftRibbon 12s linear infinite}
+.right{right:0;animation:rightRibbon 12s linear infinite}
+
+@keyframes leftRibbon{
+  0%{background:#0B3C5D}
+  20%{background:#0B5D1E}
+  40%{background:#8B0000}
+  60%{background:#00CEC8}
+  100%{background:#0B3C5D}
+}
+@keyframes rightRibbon{
+  0%{background:#C9A227}
+  20%{background:#4B0082}
+  40%{background:#014D4E}
+  60%{background:#2F3E46}
+  80%{background:#E30B5D}
+  100%{background:#00008B}
+}
+
+/* FRAME */
+.frame{
+  display:flex;
+  gap:18px;
+  padding:24px;
+  background:linear-gradient(#9ca3af,#e5e7eb);
+  border:8px solid #374151;
+  overflow:hidden;
+  box-shadow:inset 0 0 30px rgba(0,0,0,.6);
+}
+
+/* SLOT */
+.slot{
+  width:120px;
+  height:200px;
+  background:#111;
+  border:6px solid #000;
+  overflow:hidden;
+  position:relative;
+}
+
+/* REEL */
+.reel{
+  position:absolute;
+  top:0;
+}
+.reel div{
+  height:200px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#fff;
+  color:#000;
+  font-family:Oswald;
+  font-size:94px;
+  border-bottom:2px solid #ccc;
+}
+
+/* FLASH */
+.flash{
+  animation:flash 0.35s alternate infinite;
+}
+@keyframes flash{
+  from{box-shadow:inset 0 0 12px gold}
+  to{box-shadow:inset 0 0 45px gold}
+}
+
+/* INFO */
+.info{
+  background:#facc15;
+  color:#000;
+  font-size:26px;
+  padding:14px;
+  display:flex;
+  justify-content:space-between;
+  font-weight:900;
+}
+#venue{
+  animation:blink 2.2s ease-in-out infinite;
+}
+@keyframes blink{
+  0%,100%{opacity:1}
+  50%{opacity:.35}
+}
+
+/* ADMIN */
+.admin{
+  background:#020617;
+  padding:20px;
+  border-top:6px solid #facc15;
+}
+.admin h3{color:#facc15;margin-bottom:10px}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.grid input,.grid button{
+  padding:12px;
+  font-size:18px;
+}
+
+/* CONFETTI */
+.confetti{
+  position:absolute;
+  width:12px;height:12px;
+  animation:fall 2s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(340px) rotate(900deg)}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<div class="top" id="topText">AMERICAN ONLINE LOTTERY</div>
+<div class="sub" id="subText">LION KING – DAILY DRAW</div>
+
+<div class="stage">
+  <div class="ribbon left" id="leftRibbon">LION KING</div>
+  <div class="ribbon right" id="rightRibbon">OFFICIAL</div>
+  <div class="frame" id="frame"></div>
+</div>
+
+<div class="info">
+  <div>Date: <span id="date"></span></div>
+  <div>Time: <span id="time"></span></div>
+  <div id="venue">LIVE DRAW</div>
+</div>
+
+<div class="admin">
+<h3>ADVANCED ADMIN CONTROLS</h3>
+<div class="grid">
+  <input id="force" placeholder="Force Result (5 digits)">
+  <button onclick="spin()">SPIN</button>
+  <button onclick="spinRandom()">RANDOM</button>
+  <input type="range" id="speed" min="40" max="120" value="70">
+  <input type="range" id="delay" min="250" max="700" value="450">
+  <input type="range" id="volume" min="0" max="1" step="0.05" value="0.6">
+  <input type="range" id="confettiAmount" min="40" max="160" value="90">
+</div>
+</div>
+</div>
+
+<script>
+const frame=document.getElementById('frame');
+const reels=[];
+const slots=5;
+const ctx=new AudioContext();
+
+/* BUILD SLOTS */
+for(let i=0;i<slots;i++){
+  const s=document.createElement('div');
+  s.className='slot';
+  const r=document.createElement('div');
+  r.className='reel';
+  for(let d=0;d<10;d++){
+    const e=document.createElement('div');
+    e.textContent=d;
+    r.appendChild(e);
+  }
+  s.appendChild(r);
+  frame.appendChild(s);
+  reels.push({el:r,pos:0});
+}
+
+/* REALISTIC ROLL SOUND */
+function rollSound(){
+  const noise=ctx.createBufferSource();
+  const buffer=ctx.createBuffer(1,ctx.sampleRate*0.05,ctx.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*0.2;
+  noise.buffer=buffer;
+
+  const filter=ctx.createBiquadFilter();
+  filter.type='lowpass';
+  filter.frequency.value=700;
+
+  const g=ctx.createGain();
+  g.gain.value=volume.value*0.08;
+
+  noise.connect(filter).connect(g).connect(ctx.destination);
+  noise.start();
+}
+
+/* STOP CLICK */
+function stopClick(){
+  const o=ctx.createOscillator();
+  const g=ctx.createGain();
+  o.frequency.value=180;
+  o.type='triangle';
+  g.gain.value=volume.value*0.12;
+  o.connect(g).connect(ctx.destination);
+  o.start();
+  setTimeout(()=>o.stop(),80);
+}
+
+/* ANNOUNCE */
+function announce(num){
+  const u=new SpeechSynthesisUtterance(
+    "The winning result is " + num.split('').join(' ')
+  );
+  u.rate=0.9; u.pitch=1;
+  speechSynthesis.speak(u);
+}
+
+/* CONFETTI */
+function celebrate(){
+  frame.classList.add('flash');
+  for(let i=0;i<confettiAmount.value;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'%';
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    frame.appendChild(c);
+    setTimeout(()=>c.remove(),2500);
+  }
+  setTimeout(()=>frame.classList.remove('flash'),1500);
+}
+
+/* SPIN LOGIC */
+function spinWithResult(result){
+  reels.forEach((r,i)=>{
+    const interval=setInterval(()=>{
+      r.pos=(r.pos+1)%10;
+      r.el.style.transform=`translateY(${r.pos*200}px)`;
+      rollSound();
+    },speed.value);
+
+    setTimeout(()=>{
+      clearInterval(interval);
+      r.pos=result[i];
+      r.el.style.transform=`translateY(${r.pos*200}px)`;
+      stopClick();
+      if(i===reels.length-1){
+        celebrate();
+        announce(result);
+      }
+    },1000+i*delay.value);
+  });
+}
+
+function random(){
+  return Math.floor(Math.random()*100000).toString().padStart(5,'0');
+}
+function spin(){
+  spinWithResult(/^\d{5}$/.test(force.value)?force.value:random());
+}
+function spinRandom(){spinWithResult(random())}
+
+date.textContent=new Date().toLocaleDateString();
+time.textContent=new Date().toLocaleTimeString();
+</script>
+</body>
+  </html>
